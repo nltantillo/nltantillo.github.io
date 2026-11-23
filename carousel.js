@@ -41,7 +41,7 @@ document.querySelectorAll("[data-image-carousel]").forEach((carousel) => {
     if (!isPaused && !document.hidden) {
       timerId = window.setInterval(() => {
         showSlide(currentIndex + 1);
-      }, 5000);
+      }, 3500);
     }
   }
 
