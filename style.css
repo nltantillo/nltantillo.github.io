@@ -189,6 +189,14 @@ hr {
   padding-left: 1.25em;
 }
 
+.col-narrative p:has(+ ul) {
+  margin-block-end: 0;
+}
+
+.col-narrative p + ul {
+  margin-block-start: 0;
+}
+
 .col-narrative .contributions {
   display: flex;
   flex-direction: column;
