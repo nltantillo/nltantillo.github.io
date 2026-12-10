@@ -2,7 +2,7 @@
   /* Colors */
   --bg-color: #ebebeb;
   --text-main: #000000;
-  --text-meta: rgb(150, 150, 150);
+  --text-meta: rgb(105, 105, 105); /* meets WCAG AA 4.5:1 on --bg-color */
   --border-color: rgba(0, 0, 0, 0.2);
 
   /* Typography */
@@ -246,6 +246,7 @@ hr {
 }
 
 .image-carousel__viewport {
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
@@ -259,6 +260,24 @@ hr {
 
 .image-carousel__slide[hidden] {
   display: none;
+}
+
+/* Crossfade (applies once carousel.js has run; without JS, the hidden attribute shows one slide).
+   The incoming slide fades in on top; the outgoing slide stays put underneath, then hides. */
+.image-carousel.is-ready .image-carousel__slide {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0s linear 500ms, visibility 0s linear 500ms;
+}
+
+.image-carousel.is-ready .image-carousel__slide.is-active {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 500ms ease;
 }
 
 .image-carousel__slide img {
@@ -373,6 +392,11 @@ hr {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .image-carousel.is-ready .image-carousel__slide,
+  .image-carousel.is-ready .image-carousel__slide.is-active {
+    transition: none;
+  }
+
   .image-carousel__feedback.is-animating {
     transform: translate(-50%, -50%) scale(1);
     animation: bezel-opacity 600ms forwards;

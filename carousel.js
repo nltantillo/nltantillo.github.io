@@ -28,7 +28,7 @@ document.querySelectorAll("[data-image-carousel]").forEach((carousel) => {
     loadSlideImage(slides[currentIndex]);
 
     slides.forEach((slide, index) => {
-      slide.hidden = index !== currentIndex;
+      slide.classList.toggle("is-active", index === currentIndex);
     });
 
     loadSlideImage(slides[(currentIndex + 1) % slides.length]);
@@ -112,6 +112,8 @@ document.querySelectorAll("[data-image-carousel]").forEach((carousel) => {
     updateTimer();
   });
 
+  slides.forEach((slide) => slide.removeAttribute("hidden"));
+  carousel.classList.add("is-ready");
   showSlide(currentIndex);
   updateImageButtons();
   updateTimer();
