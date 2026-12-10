@@ -4,12 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio — Nicholas Tantillo</title>
+  <meta name="description" content="Work samples by technical writer Nicholas Tantillo, including Datadog video series, blog posts, and product videos, plus agency marketing work and journalism.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nltantillo.github.io/portfolio.html">
+  <meta property="og:title" content="Portfolio — Nicholas Tantillo">
+  <meta property="og:description" content="Work samples by technical writer Nicholas Tantillo, including Datadog video series, blog posts, and product videos, plus agency marketing work and journalism.">
+  <meta property="og:image" content="https://nltantillo.github.io/assets/images/month-in-datadog-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&amp;family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&amp;display=swap">
   <link rel="stylesheet" href="style.css">
-  <script src="carousel.js" defer></script>
+  <script src="youtube.js" defer></script>
 </head>
 <body>
 
@@ -19,7 +26,7 @@
   <header class="site-header">
     <nav class="nav-grid-secondary" aria-label="Main navigation">
       <a href="index.html">Nicholas Tantillo</a>
-      <a href="portfolio.html" class="active" aria-current="page">Portfolio</a>
+      <a href="portfolio.html" aria-current="page">Portfolio</a>
       <a href="information.html">Information</a>
     </nav>
   </header>
@@ -51,20 +58,15 @@
           <ul>
             <li>&ldquo;<a class="text-link" href="https://www.youtube.com/watch?v=qe4XAE5gRik&amp;list=PLdh-RwQzDsaO9UJ1Ze44Li5DSa-3pgCR7&amp;index=1" target="_blank" rel="noopener">Product leaders talk safer, faster releases and deeper analysis with Bits</a>&rdquo;</li>
             <li>&ldquo;<a class="text-link" href="https://www.youtube.com/watch?v=770kflDi3zk&amp;list=PLdh-RwQzDsaO9UJ1Ze44Li5DSa-3pgCR7&amp;index=2" target="_blank" rel="noopener">DASH 2026, featuring Bits Detection, Bits Evals, Federated Logs</a>&rdquo;</li>
-            <li>&ldquo;<a class="text-link" href="https://www.youtube.com/watch?v=RoKS5wByv8U&list=PLdh-RwQzDsaO9UJ1Ze44Li5DSa-3pgCR7&index=0" target="_blank" rel="noopener">Datadog MCP Server, Experiments, Bits AI Security Analyst</a>&rdquo;</li>
+            <li>&ldquo;<a class="text-link" href="https://www.youtube.com/watch?v=RoKS5wByv8U&amp;list=PLdh-RwQzDsaO9UJ1Ze44Li5DSa-3pgCR7" target="_blank" rel="noopener">Datadog MCP Server, Experiments, Bits AI Security Analyst</a>&rdquo;</li>
           </ul>
         </div>
       </div>
       <div class="col-media">
-        <iframe
-          class="youtube-embed"
-          src="https://www.youtube.com/embed/RoKS5wByv8U?si=k5lLxk3eq01MKztY"
-          title="Datadog MCP Server, Experiments, Bits AI Security Analyst, and more | This Month in Datadog"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen>
-        </iframe>
+        <a class="youtube-facade" href="https://www.youtube.com/watch?v=RoKS5wByv8U" data-youtube-id="RoKS5wByv8U" data-title="Datadog MCP Server, Experiments, Bits AI Security Analyst, and more | This Month in Datadog" target="_blank" rel="noopener" aria-label="Play video: Datadog MCP Server, Experiments, Bits AI Security Analyst, and more | This Month in Datadog">
+          <img src="https://i.ytimg.com/vi/RoKS5wByv8U/hqdefault.jpg" width="480" height="360" alt="" loading="lazy">
+          <span class="youtube-facade__play" aria-hidden="true"></span>
+        </a>
       </div>
     </section>
 
@@ -82,7 +84,7 @@
       </div>
       <div class="col-media">
         <a class="image-link" href="https://www.datadoghq.com/blog/" target="_blank" rel="noopener" aria-label="Visit the Datadog blog">
-          <img src="assets/images/month-in-datadog-hero.png" width="1400" height="711" alt="This Month in Datadog title in white 3D lettering on a blue-to-purple gradient" loading="lazy">
+          <img src="assets/images/month-in-datadog-hero.webp" width="1400" height="711" alt="This Month in Datadog title in white 3D lettering on a blue-to-purple gradient" loading="lazy">
         </a>
       </div>
     </section>
@@ -94,7 +96,6 @@
       <div class="col-meta">
         <h2><em>Tips &amp; Tricks</em> video series</h2>
         <small>Datadog &middot; 2025&ndash;2026</small>
-        <small></small>
       </div>
       <div class="col-narrative">
         <p>Video series about how to solve everyday technical challenges. Each step-by-step solution brings together Datadog products, third-party tools, and domain expertise. Published on YouTube and Datadog Docs.</p>
@@ -117,20 +118,15 @@
         </div>
       </div>
       <div class="col-media">
-        <iframe
-          class="youtube-embed"
-          src="https://www.youtube.com/embed/lnOT6mk2fEU?si=jJi4sG1AXHYNVF9x"
-          title="How to troubleshoot JMX metric collection issues | Datadog Tips &amp; Tricks"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen>
-        </iframe>
+        <a class="youtube-facade" href="https://www.youtube.com/watch?v=lnOT6mk2fEU" data-youtube-id="lnOT6mk2fEU" data-title="How to troubleshoot JMX metric collection issues | Datadog Tips &amp; Tricks" target="_blank" rel="noopener" aria-label="Play video: How to troubleshoot JMX metric collection issues | Datadog Tips &amp; Tricks">
+          <img src="https://i.ytimg.com/vi/lnOT6mk2fEU/hqdefault.jpg" width="480" height="360" alt="" loading="lazy">
+          <span class="youtube-facade__play" aria-hidden="true"></span>
+        </a>
       </div>
     </section>
 
     <hr>
-    
+
     <!-- Featured Work Row (3fr / 5fr / 4fr) -->
     <section id="datadog-product-videos" class="content-row">
       <div class="col-meta">
@@ -158,22 +154,17 @@
         </div>
       </div>
       <div class="col-media">
-        <iframe
-          class="youtube-embed"
-          src="https://www.youtube.com/embed/hBBn_YaNqos?si=msxnp521k9ZKtRgV"
-          title="Datadog Database Monitoring: Improve Database and Application Performance"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen>
-        </iframe>
+        <a class="youtube-facade" href="https://www.youtube.com/watch?v=hBBn_YaNqos" data-youtube-id="hBBn_YaNqos" data-title="Datadog Database Monitoring: Improve Database and Application Performance" target="_blank" rel="noopener" aria-label="Play video: Datadog Database Monitoring: Improve Database and Application Performance">
+          <img src="https://i.ytimg.com/vi/hBBn_YaNqos/hqdefault.jpg" width="480" height="360" alt="" loading="lazy">
+          <span class="youtube-facade__play" aria-hidden="true"></span>
+        </a>
       </div>
     </section>
 
     <hr>
 
     <!-- Featured Work Row (3fr / 5fr / 4fr) -->
-    <section class="content-row">
+    <section id="datadog-marketing-videos" class="content-row">
       <div class="col-meta">
         <h2>Datadog marketing videos</h2>
         <small>Datadog &middot; 2024&ndash;2026</small>
@@ -190,20 +181,15 @@
         </div>
       </div>
       <div class="col-media">
-        <iframe
-          class="youtube-embed"
-          src="https://www.youtube.com/embed/ggbLeC67LwA?si=2-ikvDPEV8q-MjqS"
-          title="Datadog New York Office Tour"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen>
-        </iframe>
+        <a class="youtube-facade" href="https://www.youtube.com/watch?v=ggbLeC67LwA" data-youtube-id="ggbLeC67LwA" data-title="Datadog New York Office Tour" target="_blank" rel="noopener" aria-label="Play video: Datadog New York Office Tour">
+          <img src="https://i.ytimg.com/vi/ggbLeC67LwA/hqdefault.jpg" width="480" height="360" alt="" loading="lazy">
+          <span class="youtube-facade__play" aria-hidden="true"></span>
+        </a>
       </div>
     </section>
-    
+
     <hr>
-    
+
     <!-- Featured Work Row (3fr / 5fr / 4fr) -->
     <section id="marketing-videos-agency" class="content-row">
       <div class="col-meta">
@@ -229,15 +215,10 @@
         </div>
       </div>
       <div class="col-media">
-        <iframe
-          class="youtube-embed"
-          src="https://www.youtube.com/embed/9-yw9yUqd-U?si=neGxt2U0zxkuTkPu"
-          title="Traxo 3-Minute Explainer Video"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen>
-        </iframe>
+        <a class="youtube-facade" href="https://www.youtube.com/watch?v=9-yw9yUqd-U" data-youtube-id="9-yw9yUqd-U" data-title="Traxo 3-Minute Explainer Video" target="_blank" rel="noopener" aria-label="Play video: Traxo 3-Minute Explainer Video">
+          <img src="https://i.ytimg.com/vi/9-yw9yUqd-U/hqdefault.jpg" width="480" height="360" alt="" loading="lazy">
+          <span class="youtube-facade__play" aria-hidden="true"></span>
+        </a>
       </div>
     </section>
 
@@ -270,14 +251,12 @@
           src="https://embed.podcasts.apple.com/us/podcast/the-top-floor/id1530100815?size=small"
           title="The Top Floor podcast player"
           loading="lazy"
-          width="640"
-          height="160"
           allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
           sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation">
         </iframe>
       </div>
     </section>
-  
+
     <hr>
 
     <!-- Featured Work Row (3fr / 5fr / 4fr) -->
@@ -308,7 +287,7 @@
       </div>
       <div class="col-media">
         <a class="image-link" href="https://www.trycents.com/resources/grow-manage-understand" target="_blank" rel="noopener" aria-label="View the Three Pillars of Laundromat Business Management white paper">
-          <img src="assets/images/cents-whitepaper-page-screenshot.png" width="1509" height="768" alt="Screenshot of the Cents white paper page for The Three Pillars of Laundromat Business Management" loading="lazy">
+          <img src="assets/images/cents-whitepaper-page-screenshot.webp" width="1509" height="768" alt="Screenshot of the Cents white paper page for The Three Pillars of Laundromat Business Management" loading="lazy">
         </a>
       </div>
     </section>
@@ -338,11 +317,9 @@
       <div class="col-media">
         <iframe
           class="podcast-embed"
-          src="https://open.spotify.com/embed/episode/6P0C6vR9FE8m5Vu45Fc2TR?utm_source=generator&amp;t=0&amp;si=86a38b6fcbe740e0"
+          src="https://open.spotify.com/embed/episode/6P0C6vR9FE8m5Vu45Fc2TR"
           title="Twice Removed episode &ldquo;#4: Abbi Jacobson&rdquo; on Spotify"
           loading="lazy"
-          width="100%"
-          height="160"
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
           allowfullscreen>
         </iframe>
@@ -412,20 +389,17 @@
       </div>
       <div class="col-media">
         <a class="image-link" href="https://www.lohud.com/story/news/local/2018/07/27/new-rochelle-augmented-reality/837639002/" target="_blank" rel="noopener">
-          <img src="assets/images/print-journalism-augmented-reality.png" width="1509" height="768" alt="Screenshot of the lohud article &ldquo;New Rochelle eyes augmented reality in city planning&rdquo;" loading="lazy">
+          <img src="assets/images/print-journalism-augmented-reality.webp" width="1509" height="768" alt="Screenshot of the lohud article &ldquo;New Rochelle eyes augmented reality in city planning&rdquo;" loading="lazy">
         </a>
       </div>
     </section>
-  
+
   </main>
 
   <!-- Global Footer -->
   <footer class="site-footer">
     <div class="footer-row">
-      <div></div>
-      <div>
-        <small>Hosted on GitHub Pages</small>
-      </div>
+      <small>Hosted on GitHub Pages</small>
     </div>
   </footer>
 

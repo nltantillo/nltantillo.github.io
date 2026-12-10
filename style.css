@@ -7,7 +7,6 @@
 
   /* Typography */
   --font-primary: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "DM Mono", monospace;
 
   /* Font Sizes */
   --font-size-h1: 2.2rem;
@@ -96,7 +95,6 @@ h2 {
 
 small {
   display: block;
-  font-family: var(--font-primary);
   font-size: var(--font-size-small);
   font-weight: 300;
   line-height: var(--line-height-body);
@@ -145,14 +143,12 @@ hr {
 }
 
 .nav-grid-secondary a {
-  color: var(--text-main);
   font-size: var(--font-size-h1);
   font-weight: 500;
   line-height: var(--line-height-heading);
-  text-decoration: none;
 }
 
-.nav-grid-secondary a.active {
+.nav-grid-secondary a[aria-current="page"] {
   text-decoration: underline;
   text-decoration-color: rgba(0, 0, 0, 0.4);
   text-underline-offset: 8px;
@@ -196,20 +192,6 @@ hr {
   padding-left: 1.25em;
 }
 
-.col-narrative p:has(+ ul) {
-  margin-block-end: 0;
-}
-
-.col-narrative p + ul {
-  margin-block-start: 0;
-}
-
-.col-narrative .contributions {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
 .col-media {
   min-width: 0;
 }
@@ -231,6 +213,43 @@ hr {
   border: 0;
 }
 
+.youtube-facade {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: #000;
+}
+
+.col-media .youtube-facade img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.youtube-facade__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: rgba(40, 40, 40, 0.72);
+  transform: translate(-50%, -50%);
+}
+
+.youtube-facade__play::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #fff;
+  clip-path: polygon(40% 30%, 40% 70%, 72% 50%);
+}
+
+.youtube-facade:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 .podcast-embed {
   display: block;
   width: 100%;
@@ -242,7 +261,6 @@ hr {
 
 .image-carousel {
   position: relative;
-  cursor: pointer;
 }
 
 .image-carousel__viewport {
@@ -256,10 +274,6 @@ hr {
 .image-carousel__slide {
   width: 100%;
   height: 100%;
-}
-
-.image-carousel__slide[hidden] {
-  display: none;
 }
 
 /* Crossfade (applies once carousel.js has run; without JS, the hidden attribute shows one slide).
@@ -283,7 +297,6 @@ hr {
 .image-carousel__slide img {
   width: 100%;
   height: 100%;
-  aspect-ratio: 16 / 9;
   object-fit: cover;
 }
 
@@ -326,6 +339,7 @@ hr {
   display: none;
   width: 32px;
   height: 32px;
+  fill: #fff;
 }
 
 .image-carousel__feedback[data-state="paused"] .image-carousel__pause-icon,
@@ -339,23 +353,19 @@ hr {
 
 @keyframes bezel-flash {
   0% {
-    opacity: 0;
     visibility: visible;
     transform: translate(-50%, -50%) scale(0.75);
   }
 
   18% {
-    opacity: 1;
     transform: translate(-50%, -50%) scale(0.92);
   }
 
   58% {
-    opacity: 1;
     transform: translate(-50%, -50%) scale(1.22);
   }
 
   100% {
-    opacity: 0;
     visibility: hidden;
     transform: translate(-50%, -50%) scale(1.5);
   }
@@ -415,6 +425,10 @@ hr {
   text-align: left;
 }
 
+.footer-row small {
+  grid-column: 2;
+}
+
 /* Mobile Responsive Breakpoint */
 @media (max-width: 768px) {
   :root {
@@ -432,7 +446,7 @@ hr {
     gap: 1.25rem;
   }
 
-  .footer-row > div:empty {
-    display: none;
+  .footer-row small {
+    grid-column: auto;
   }
 }

@@ -6,7 +6,6 @@ document.querySelectorAll("[data-image-carousel]").forEach((carousel) => {
     carousel.querySelectorAll("[data-carousel-toggle]")
   );
   const feedback = carousel.querySelector(".image-carousel__feedback");
-  const carouselLabel = carousel.getAttribute("aria-label") || "Image carousel";
 
   let currentIndex = 0;
   let isPaused = window.matchMedia(
@@ -46,18 +45,12 @@ document.querySelectorAll("[data-image-carousel]").forEach((carousel) => {
   }
 
   function updateImageButtons() {
-    const playbackState = isPaused ? "paused" : "playing";
-    carousel.setAttribute(
-      "aria-label",
-      `${carouselLabel}. Slideshow ${playbackState}.`
-    );
-    feedback.dataset.state = playbackState;
+    feedback.dataset.state = isPaused ? "paused" : "playing";
 
     imageButtons.forEach((button) => {
       const image = button.querySelector("img");
       const action = isPaused ? "Resume" : "Pause";
       button.setAttribute("aria-label", `${action} slideshow. ${image.alt}`);
-      button.setAttribute("aria-pressed", String(isPaused));
     });
   }
 
@@ -67,12 +60,6 @@ document.querySelectorAll("[data-image-carousel]").forEach((carousel) => {
     feedback.classList.add("is-animating");
   }
 
-  feedback.addEventListener("animationend", (event) => {
-    if (event.target === feedback) {
-      feedback.classList.remove("is-animating");
-    }
-  });
-
   function togglePlayback() {
     isPaused = !isPaused;
     updateImageButtons();
@@ -80,37 +67,17 @@ document.querySelectorAll("[data-image-carousel]").forEach((carousel) => {
     updateTimer();
   }
 
-  carousel.addEventListener("click", (event) => {
-    const target = event.target;
-    const control = target instanceof Element
-      ? target.closest(
-          "button, a, input, select, textarea, [role='button'], [data-carousel-navigation], [data-carousel-dot], .image-carousel__arrow, .image-carousel__dot"
-        )
-      : null;
-
-    if (control && !control.matches("[data-carousel-toggle]")) {
-      return;
-    }
-
-    togglePlayback();
-  });
-
-  carousel.addEventListener("keydown", (event) => {
-    if (event.target !== carousel || event.repeat) {
-      return;
-    }
-
-    const isSpace = event.key === " " || event.key === "Spacebar" || event.code === "Space";
-
-    if (isSpace || event.key === "Enter") {
-      event.preventDefault();
-      togglePlayback();
+  feedback.addEventListener("animationend", (event) => {
+    if (event.target === feedback) {
+      feedback.classList.remove("is-animating");
     }
   });
 
-  document.addEventListener("visibilitychange", () => {
-    updateTimer();
+  imageButtons.forEach((button) => {
+    button.addEventListener("click", togglePlayback);
   });
+
+  document.addEventListener("visibilitychange", updateTimer);
 
   slides.forEach((slide) => slide.removeAttribute("hidden"));
   carousel.classList.add("is-ready");
