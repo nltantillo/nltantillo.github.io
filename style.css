@@ -118,10 +118,40 @@ a:active {
   opacity: 0.7;
 }
 
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 .text-link {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 5px;
+}
+
+/* Hover feedback, only on devices with a mouse or trackpad
+   (so a tap on a phone doesn't leave a link stuck in its hover state). */
+@media (hover: hover) {
+  .text-link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .nav-grid-secondary a:hover {
+    text-decoration-color: rgba(0, 0, 0, 0.4);
+  }
+
+  .nav-grid-secondary a[aria-current="page"]:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .image-link:hover img,
+  .youtube-facade:hover img {
+    opacity: 0.85;
+  }
+
+  .youtube-facade:hover .youtube-facade__play {
+    background-color: rgba(0, 0, 0, 0.88);
+  }
 }
 
 /* Section Dividers */
@@ -142,17 +172,21 @@ hr {
   gap: var(--grid-gap);
 }
 
+/* Every nav link carries an invisible underline, so hover can fade it in. */
 .nav-grid-secondary a {
   font-size: var(--font-size-h1);
   font-weight: 500;
   line-height: var(--line-height-heading);
+  justify-self: start;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 8px;
+  transition: text-decoration-color 150ms ease;
 }
 
 .nav-grid-secondary a[aria-current="page"] {
-  text-decoration: underline;
   text-decoration-color: rgba(0, 0, 0, 0.4);
-  text-underline-offset: 8px;
-  text-decoration-thickness: 1px;
 }
 
 /* Asymmetric Editorial Content Grid (3fr / 5fr / 4fr) */
@@ -206,6 +240,12 @@ hr {
   display: block;
 }
 
+.image-link img,
+.youtube-facade img,
+.youtube-facade__play {
+  transition: opacity 150ms ease, background-color 150ms ease;
+}
+
 .youtube-embed {
   display: block;
   width: 100%;
@@ -243,11 +283,6 @@ hr {
   inset: 0;
   background-color: #fff;
   clip-path: polygon(40% 30%, 40% 70%, 72% 50%);
-}
-
-.youtube-facade:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
 }
 
 .podcast-embed {
@@ -402,6 +437,13 @@ hr {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .nav-grid-secondary a,
+  .image-link img,
+  .youtube-facade img,
+  .youtube-facade__play {
+    transition: none;
+  }
+
   .image-carousel.is-ready .image-carousel__slide,
   .image-carousel.is-ready .image-carousel__slide.is-active {
     transition: none;
